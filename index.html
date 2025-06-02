@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anomaly Command Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="kicker">Realtime Observability Demo</p>
+      <h1>Anomaly Command Center</h1>
+      <p class="sub">Synthetic service telemetry, z-score anomaly detection, and on-call style triage feed.</p>
+    </div>
+    <button id="pauseBtn">Pause Stream</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel metrics">
+      <h2>System Metrics</h2>
+      <div class="cards">
+        <article>
+          <p class="label">Req/s</p>
+          <p id="reqRate" class="value">0</p>
+        </article>
+        <article>
+          <p class="label">Error %</p>
+          <p id="errRate" class="value">0.0</p>
+        </article>
+        <article>
+          <p class="label">P95 Latency</p>
+          <p id="latency" class="value">0 ms</p>
+        </article>
+      </div>
+      <canvas id="chart" width="860" height="320"></canvas>
+    </section>
+
+    <section class="panel config">
+      <h2>Detector Settings</h2>
+      <label>Sensitivity (z-threshold)
+        <input id="threshold" type="range" min="1" max="5" step="0.1" value="2.6" />
+      </label>
+      <label>Traffic volatility
+        <input id="volatility" type="range" min="1" max="100" value="42" />
+      </label>
+      <label>Fault injection
+        <input id="fault" type="range" min="0" max="100" value="16" />
+      </label>
+      <p id="statusLine" class="status ok">Status: Stable</p>
+    </section>
+
+    <section class="panel incidents">
+      <h2>Incident Feed</h2>
+      <ul id="feed"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
